@@ -1,0 +1,23 @@
+﻿@model IEnumerable<KariyerAts.Models.Job>
+
+<h2>İş İlanları (Admin Paneli)</h2>
+<a href="/Jobs/Create" class="btn btn-primary mb-3">Yeni İlan Ekle</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>İlan Başlığı</th>
+        <th>Açıklama</th>
+        <th>İşlemler</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Description</td>
+            <td>
+                <a href="/Jobs/Edit/@item.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                <a href="/Jobs/Delete/@item.Id" class="btn btn-danger btn-sm">Sil</a>
+            </td>
+        </tr>
+    }
+</table>
